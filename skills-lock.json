@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "skills": {
+    "chosky-brand-guideline": {
+      "source": "..",
+      "sourceType": "local",
+      "computedHash": "75d8315dbc68d55bc2e41aad7c8912950b7e23cd0157785b626713f032f83649"
+    }
+  }
+}
