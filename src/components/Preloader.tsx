@@ -39,7 +39,7 @@ export default function Preloader({ onDone }: { onDone?: () => void }) {
         <div className="overflow-hidden">
           <img
             src={withBase("/chosky-logo.png")}
-            alt="Chosky 24"
+            alt="Chosky 21"
             className="w-[200px] md:w-[280px] object-contain"
             style={{ filter: "drop-shadow(0 0 24px rgba(248,0,128,0.35))" }}
           />
@@ -58,7 +58,7 @@ export default function Preloader({ onDone }: { onDone?: () => void }) {
       </div>
 
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-60">
-        <span className="font-mono text-[9px] tracking-[0.4em] text-white/40">CHOSKY 24 — GUADALAJARA</span>
+        <span className="font-mono text-[9px] tracking-[0.4em] text-white/40">CHOSKY 21 — GUADALAJARA</span>
         <span className="w-px h-8 bg-gradient-to-b from-white/30 to-transparent" />
       </div>
     </div>

@@ -82,7 +82,7 @@ export const ChoskyComposition: React.FC = () => {
           <div style={{ width: `${progress * 100}%`, height: "100%", background: "#F80080", transition: "width 0.1s linear" }} />
         </div>
         <div style={{ marginTop: 10, fontFamily: "JetBrains Mono, monospace", fontSize: 9, letterSpacing: "0.3em", color: "rgba(251,247,252,0.55)", textAlign: "center" }}>
-          CHOSKY 24 — MULTIMEDIA DESIGN • {Math.round(progress * 100)}%
+          CHOSKY 21 — MULTIMEDIA DESIGN • {Math.round(progress * 100)}%
         </div>
       </div>
     </AbsoluteFill>

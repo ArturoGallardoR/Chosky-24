@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
     const html = `
       <div style="font-family:Inter,Arial,sans-serif; max-width:640px; margin:0 auto; background:#0C0C11; color:#FBF7FC; padding:32px; border-radius:16px;">
         <div style="border-left:4px solid #F80080; padding-left:16px; margin-bottom:24px;">
-          <h1 style="margin:0; color:#F80080; font-size:22px; letter-spacing:0.12em; text-transform:uppercase;">Nuevo contacto — Chosky 24</h1>
+          <h1 style="margin:0; color:#F80080; font-size:22px; letter-spacing:0.12em; text-transform:uppercase;">Nuevo contacto — Chosky 21</h1>
           <p style="margin:4px 0 0; color:#BEB9C2; font-size:12px; letter-spacing:0.2em; text-transform:uppercase;">Portafolio web • ${new Date().toLocaleString("es-MX")}</p>
         </div>
         <table style="width:100%; border-collapse:collapse; font-size:14px;">
@@ -60,10 +60,10 @@ export async function POST(req: NextRequest) {
     `;
 
     await transporter.sendMail({
-      from: `"Chosky 24 Web" <${from}>`,
+      from: `"Chosky 21 Web" <${from}>`,
       to,
       replyTo: email,
-      subject: subject ? `[Chosky24] ${subject} — ${name}` : `[Chosky24] Nuevo contacto de ${name}`,
+      subject: subject ? `[Chosky21] ${subject} — ${name}` : `[Chosky21] Nuevo contacto de ${name}`,
       html,
       text: `${name} <${email}> ${company ? `(${company})` : ""}\nBudget: ${budget || "-"} Timeline: ${timeline || "-"}\n\n${message}`,
     });

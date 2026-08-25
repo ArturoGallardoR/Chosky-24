@@ -31,11 +31,11 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "Chosky 24 — Oscar Jiménez Bautista | Diseñador Multimedia",
+  title: "Chosky 21 — Oscar Jiménez Bautista | Diseñador Multimedia",
   description:
-    "Portafolio de Chosky 24 — Oscar Jiménez Bautista. 10+ años en branding, motion graphics, video, fotografía y marketing digital. Guadalajara. Disponible para proyectos con ventas y reclutadores.",
+    "Portafolio de Chosky 21 — Oscar Jiménez Bautista. 10+ años en branding, motion graphics, video, fotografía y marketing digital. Guadalajara. Disponible para proyectos con ventas y reclutadores.",
   keywords: [
-    "Chosky 24",
+    "Chosky 21",
     "Oscar Jimenez",
     "Diseñador Multimedia",
     "Motion Graphics",
@@ -44,13 +44,13 @@ export const metadata: Metadata = {
     "Portafolio",
   ],
   openGraph: {
-    title: "Chosky 24 — Oscar Jiménez Bautista",
+    title: "Chosky 21 — Oscar Jiménez Bautista",
     description:
       "Diseñador Multimedia con 10+ años en branding, motion & video. De Guadalajara para el mundo.",
     type: "website",
     locale: "es_MX",
   },
-  metadataBase: new URL("https://chosky24.com"),
+  metadataBase: new URL("https://chosky21.com"),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

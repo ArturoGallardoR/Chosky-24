@@ -297,7 +297,7 @@ export default function Home() {
         <div className="max-w-[1440px] mx-auto px-6 md:px-10 h-[64px] md:h-[76px] flex items-center justify-between">
           <a href="#" className="flex items-center gap-3 group">
             <img src={withBase("/simbolo.png")} alt="Chosky símbolo" className="w-9 h-9 object-contain opacity-90 group-hover:opacity-100 transition" />
-            <span className="font-[--font-syne] font-extrabold tracking-[-0.03em] text-[18px] md:text-[20px]">CHOSKY<span className="text-[#F80080]">24</span></span>
+            <span className="font-[--font-syne] font-extrabold tracking-[-0.03em] text-[18px] md:text-[20px]">CHOSKY<span className="text-[#F80080]">21</span></span>
             <span className="hidden md:inline-flex ml-2 px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/10 font-mono text-[10px] tracking-[0.18em]">GUADALAJARA • EST 2007</span>
           </a>
           <div className="hidden lg:flex items-center gap-8 font-mono text-[11px] tracking-[0.18em] text-white/70">
@@ -361,7 +361,7 @@ export default function Home() {
           className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center select-none"
         >
           <span className="font-[--font-syne] font-black leading-none tracking-[-0.03em] text-[20vw] md:text-[17vw] lg:text-[15vw] text-transparent [-webkit-text-stroke:1.2px_rgba(251,247,252,0.09)]">CHOSKY</span>
-          <span className="font-[--font-syne] font-black leading-none tracking-[-0.03em] text-[42vw] md:text-[32vw] lg:text-[26vw] -mt-[6vw] text-transparent [-webkit-text-stroke:1px_rgba(248,0,128,0.07)] opacity-60">24</span>
+          <span className="font-[--font-syne] font-black leading-none tracking-[-0.03em] text-[42vw] md:text-[32vw] lg:text-[26vw] -mt-[6vw] text-transparent [-webkit-text-stroke:1px_rgba(248,0,128,0.07)] opacity-60">21</span>
         </div>
 
         {/* kicker top */}
@@ -402,7 +402,7 @@ export default function Home() {
               <img data-chroma src={withBase("/chosky-logo.png")} alt="" aria-hidden className="absolute inset-0 w-[300px] md:w-[520px] lg:w-[560px] object-contain opacity-40 mix-blend-screen" style={{ filter: "hue-rotate(180deg) brightness(1.2)", transform: "translate(3px, 2px)" }} />
               <img
                 src={withBase("/chosky-logo.png")}
-                alt="Chosky 24 — Oscar Jiménez Bautista"
+                alt="Chosky 21 — Oscar Jiménez Bautista"
                 width={560}
                 height={320}
                 className="relative w-[300px] md:w-[520px] lg:w-[560px] object-contain select-none"
@@ -486,7 +486,7 @@ export default function Home() {
                   <span className="text-white/50">Construyo sistemas que</span> <span className="text-[#00A0F8]">venden.</span>
                 </h2>
                 <p className="mt-6 text-[16px] md:text-[17px] leading-7 text-white/65 max-w-[640px]">
-                  Soy <strong className="text-white font-semibold">Oscar Jiménez Bautista — Chosky 24</strong>, Diseñador Multimedia con base en Guadalajara.
+                  Soy <strong className="text-white font-semibold">Oscar Jiménez Bautista — Chosky 21</strong>, Diseñador Multimedia con base en Guadalajara.
                   Maestría en Diseño Multimedia (UNITEC 2021–2023) y Licenciatura en Diseño, Animación y Arte Digital (2017–2020). Más de una década moviéndome entre
                   branding, producción audiovisual, motion, fotografía y marketing digital.
                 </p>
@@ -873,7 +873,7 @@ export default function Home() {
             <div className="max-w-[520px]">
               <div className="flex items-center gap-3">
                 <img src={withBase("/simbolo.png")} alt="" className="w-10 h-10 object-contain" />
-                <span className="font-[--font-syne] font-black text-[20px] tracking-[-0.03em] text-white">CHOSKY<span className="text-[#F80080]">24</span></span>
+                <span className="font-[--font-syne] font-black text-[20px] tracking-[-0.03em] text-white">CHOSKY<span className="text-[#F80080]">21</span></span>
                 <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/10 font-mono text-[10px] tracking-[0.16em] text-white/60">© 2026</span>
               </div>
               <p className="mt-4 font-[--font-space] text-[14px] leading-6 text-white/55">
@@ -907,12 +907,12 @@ export default function Home() {
 
           <div data-footer-big className="mt-12 md:mt-20 select-none pointer-events-none">
             <p className="font-[--font-syne] font-black leading-none tracking-[-0.03em] text-[18vw] md:text-[16vw] text-transparent [-webkit-text-stroke:1.2px_rgba(251,247,252,0.10)] text-center">
-              CHOSKY<span className="text-[#F80080] [-webkit-text-stroke:0]">24</span>
+              CHOSKY<span className="text-[#F80080] [-webkit-text-stroke:0]">21</span>
             </p>
           </div>
 
           <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap gap-4 justify-between items-center font-mono text-[10px] tracking-[0.16em] text-white/30">
-            <span>Hecho con GSAP • Lenis • Three.js • Remotion • Next.js — Sistema neon dark Chosky 24</span>
+            <span>Hecho con GSAP • Lenis • Three.js • Remotion • Next.js — Sistema neon dark Chosky 21</span>
             <span>Diseño sin AI Slop — Dirección artesanal</span>
           </div>
         </div>
