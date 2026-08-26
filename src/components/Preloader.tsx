@@ -46,7 +46,7 @@ export default function Preloader({ onDone }: { onDone?: () => void }) {
         </div>
         <div className="flex flex-col items-center gap-4">
           <div className="overflow-hidden h-[48px] md:h-[64px] flex items-end">
-            <span data-pre-num className="font-[--font-syne] font-black text-[48px] md:text-[64px] leading-none tracking-[-0.04em] text-white tabular-nums">
+            <span data-pre-num className="font-(--font-syne) font-black text-[48px] md:text-[64px] leading-none tracking-[-0.04em] text-white tabular-nums">
               {progress}%
             </span>
           </div>

@@ -115,13 +115,14 @@ export default function Home() {
     if (loading) return;
 
     const ctx = gsap.context(() => {
-      // hero entrance
+      // hero entrance — fromTo with explicit end values so a stray overwrite/invalidate
+      // can never re-record opacity 0 as the destination and strand the CTAs invisible
       const tl = gsap.timeline();
-      tl.from("[data-hero-kicker] span", { yPercent: 100, opacity: 0, duration: 0.8, stagger: 0.08, ease: "power4.out" })
-        .from("[data-hero-logo]", { scale: 0.86, y: 40, opacity: 0, duration: 1, ease: "power4.out" }, "-=0.4")
-        .from("[data-hero-sub]", { y: 20, opacity: 0, duration: 0.7, ease: "power3.out" }, "-=0.6")
-        .from("[data-hero-ctas] a, [data-hero-ctas] button", { y: 16, opacity: 0, duration: 0.6, stagger: 0.08, ease: "power3.out" }, "-=0.5")
-        .from("[data-hero-video]", { scale: 1.08, duration: 1.4, ease: "power2.out" }, 0);
+      tl.fromTo("[data-hero-kicker] span", { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.8, stagger: 0.08, ease: "power4.out" })
+        .fromTo("[data-hero-logo]", { scale: 0.86, y: 40, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 1, ease: "power4.out" }, "-=0.4")
+        .fromTo("[data-hero-sub]", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" }, "-=0.6")
+        .fromTo("[data-hero-ctas] a, [data-hero-ctas] button", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.08, ease: "power3.out" }, "-=0.5")
+        .fromTo("[data-hero-video]", { scale: 1.08 }, { scale: 1, duration: 1.4, ease: "power2.out" }, 0);
 
       // parallax for large outline
       gsap.to("[data-hero-ghost]", {
@@ -152,6 +153,12 @@ export default function Home() {
         const hidden = Array.from(cards).some((c) => parseFloat(getComputedStyle(c).opacity) < 0.1);
         if (hidden) gsap.to("[data-skill-card]", { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.02, ease: "power2.out", overwrite: true });
       }, 1400);
+      // safety net: never leave hero entrance content stranded invisible
+      setTimeout(() => {
+        const heroEls = document.querySelectorAll<HTMLElement>("[data-hero-kicker] span, [data-hero-logo], [data-hero-sub], [data-hero-ctas] a, [data-hero-ctas] button");
+        const stuck = Array.from(heroEls).filter((el) => parseFloat(getComputedStyle(el).opacity) < 0.1);
+        if (stuck.length) gsap.to(stuck, { autoAlpha: 1, y: 0, yPercent: 0, scale: 1, duration: 0.4, ease: "power2.out", overwrite: true });
+      }, 1600);
       setTimeout(() => ScrollTrigger.refresh(), 600);
 
       // footer reveal
@@ -297,7 +304,7 @@ export default function Home() {
         <div className="max-w-[1440px] mx-auto px-6 md:px-10 h-[64px] md:h-[76px] flex items-center justify-between">
           <a href="#" className="flex items-center gap-3 group">
             <img src={withBase("/simbolo.png")} alt="Chosky símbolo" className="w-9 h-9 object-contain opacity-90 group-hover:opacity-100 transition" />
-            <span className="font-[--font-syne] font-extrabold tracking-[-0.03em] text-[18px] md:text-[20px]">CHOSKY<span className="text-[#F80080]">21</span></span>
+            <span className="font-(--font-syne) font-extrabold tracking-[-0.03em] text-[18px] md:text-[20px]">CHOSKY<span className="text-[#F80080]">21</span></span>
             <span className="hidden md:inline-flex ml-2 px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/10 font-mono text-[10px] tracking-[0.18em]">GUADALAJARA • EST 2007</span>
           </a>
           <div className="hidden lg:flex items-center gap-8 font-mono text-[11px] tracking-[0.18em] text-white/70">
@@ -360,8 +367,8 @@ export default function Home() {
           aria-hidden
           className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center select-none"
         >
-          <span className="font-[--font-syne] font-black leading-none tracking-[-0.03em] text-[20vw] md:text-[17vw] lg:text-[15vw] text-transparent [-webkit-text-stroke:1.2px_rgba(251,247,252,0.09)]">CHOSKY</span>
-          <span className="font-[--font-syne] font-black leading-none tracking-[-0.03em] text-[42vw] md:text-[32vw] lg:text-[26vw] -mt-[6vw] text-transparent [-webkit-text-stroke:1px_rgba(248,0,128,0.07)] opacity-60">21</span>
+          <span className="font-(--font-syne) font-black leading-none tracking-[-0.03em] text-[20vw] md:text-[17vw] lg:text-[15vw] text-transparent [-webkit-text-stroke:1.2px_rgba(251,247,252,0.09)]">CHOSKY</span>
+          <span className="font-(--font-syne) font-black leading-none tracking-[-0.03em] text-[42vw] md:text-[32vw] lg:text-[26vw] -mt-[6vw] text-transparent [-webkit-text-stroke:1px_rgba(248,0,128,0.07)] opacity-60">21</span>
         </div>
 
         {/* kicker top */}
@@ -413,11 +420,11 @@ export default function Home() {
             </div>
 
             <div data-hero-sub className="flex flex-col items-center gap-4 text-center max-w-[760px]">
-              <p className="font-[--font-syne] font-semibold text-[18px] md:text-[24px] lg:text-[28px] leading-[1.1] tracking-[-0.03em] text-white text-balance">
+              <p className="font-(--font-syne) font-semibold text-[18px] md:text-[24px] lg:text-[28px] leading-[1.1] tracking-[-0.03em] text-white text-balance">
                 Diseñador Multimedia que convierte ideas en{" "}
                 <span className="text-[#F80080]">culturas visuales</span> que venden, conectan y permanecen.
               </p>
-              <p className="font-[--font-space] text-[14px] md:text-[15px] leading-relaxed text-white/65 max-w-[640px] text-balance">
+              <p className="font-(--font-space) text-[14px] md:text-[15px] leading-relaxed text-white/65 max-w-[640px] text-balance">
                 Branding, motion graphics, edición de video, fotografía y marketing digital. De Guadalajara para marcas que exigen oficio, velocidad y dirección creativa.
               </p>
             </div>
@@ -462,10 +469,10 @@ export default function Home() {
           <div className="grid lg:grid-cols-[1.05fr_1.45fr] gap-10 md:gap-16 items-start">
             <div className="lg:sticky lg:top-28">
               <div data-manifesto-number className="flex items-baseline gap-4">
-                <span className="font-[--font-syne] font-black text-[96px] md:text-[140px] leading-[0.85] tracking-[-0.03em] text-white">10</span>
-                <span className="font-[--font-syne] font-black text-[48px] md:text-[64px] leading-none text-[#F80080] -ml-1">+</span>
+                <span className="font-(--font-syne) font-black text-[96px] md:text-[140px] leading-[0.85] tracking-[-0.03em] text-white">10</span>
+                <span className="font-(--font-syne) font-black text-[48px] md:text-[64px] leading-none text-[#F80080] -ml-1">+</span>
               </div>
-              <h2 className="font-[--font-syne] font-bold text-[22px] md:text-[28px] leading-[1.05] tracking-[-0.03em] text-white mt-2">
+              <h2 className="font-(--font-syne) font-bold text-[22px] md:text-[28px] leading-[1.05] tracking-[-0.03em] text-white mt-2">
                 AÑOS <br /> <span className="text-white/50">CREANDO</span> CULTURAS <br /> VISUALES
               </h2>
               <div className="mt-8 flex flex-wrap gap-2 font-mono text-[10px] tracking-[0.14em]">
@@ -481,7 +488,7 @@ export default function Home() {
 
             <div data-manifesto-text className="space-y-10">
               <div>
-                <h2 className="font-[--font-syne] font-bold text-[32px] md:text-[44px] leading-[0.95] tracking-[-0.03em] text-white text-balance">
+                <h2 className="font-(--font-syne) font-bold text-[32px] md:text-[44px] leading-[0.95] tracking-[-0.03em] text-white text-balance">
                   No hago “diseños bonitos”. <br />
                   <span className="text-white/50">Construyo sistemas que</span> <span className="text-[#00A0F8]">venden.</span>
                 </h2>
@@ -495,7 +502,7 @@ export default function Home() {
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="rounded-2xl bg-white/[0.04] border border-white/[0.07] p-6 backdrop-blur">
                   <p className="font-mono text-[11px] tracking-[0.18em] text-[#F80080]">LO QUE HAGO</p>
-                  <ul className="mt-4 space-y-2.5 font-[--font-space] text-[14px] leading-6 text-white/75">
+                  <ul className="mt-4 space-y-2.5 font-(--font-space) text-[14px] leading-6 text-white/75">
                     <li className="flex gap-2"><span className="text-[#F80080]">—</span> Identidad visual y sistemas de marca</li>
                     <li className="flex gap-2"><span className="text-[#F80080]">—</span> Motion graphics & edición de video</li>
                     <li className="flex gap-2"><span className="text-[#F80080]">—</span> Fotografía de producto & dirección</li>
@@ -504,7 +511,7 @@ export default function Home() {
                 </div>
                 <div className="rounded-2xl bg-gradient-to-br from-[#F80080] to-[#6B0A3C] p-6 text-white">
                   <p className="font-mono text-[11px] tracking-[0.18em] text-white/80">PARA QUIÉN</p>
-                  <p className="mt-3 font-[--font-syne] font-bold text-[18px] leading-tight">Ventas & Reclutadores que buscan un perfil híbrido que entregue — no que prometa.</p>
+                  <p className="mt-3 font-(--font-syne) font-bold text-[18px] leading-tight">Ventas & Reclutadores que buscan un perfil híbrido que entregue — no que prometa.</p>
                   <p className="mt-3 text-[13px] leading-6 text-white/85">Estrategia + ejecución. De la idea al post, del feed al punto de venta. Un solo responsable.</p>
                 </div>
               </div>
@@ -528,15 +535,15 @@ export default function Home() {
 
               <div className="pt-6 border-t border-white/10 flex flex-wrap gap-8">
                 <div>
-                  <p className="font-[--font-syne] font-black text-[30px] leading-none text-white">150+</p>
+                  <p className="font-(--font-syne) font-black text-[30px] leading-none text-white">150+</p>
                   <p className="font-mono text-[10px] tracking-[0.18em] text-white/50">CAMPAÑAS ENTREGADAS</p>
                 </div>
                 <div>
-                  <p className="font-[--font-syne] font-black text-[30px] leading-none text-white">5</p>
+                  <p className="font-(--font-syne) font-black text-[30px] leading-none text-white">5</p>
                   <p className="font-mono text-[10px] tracking-[0.18em] text-white/50">VERTICALES DOMINADOS</p>
                 </div>
                 <div>
-                  <p className="font-[--font-syne] font-black text-[30px] leading-none text-white">24/7</p>
+                  <p className="font-(--font-syne) font-black text-[30px] leading-none text-white">24/7</p>
                   <p className="font-mono text-[10px] tracking-[0.18em] text-white/50">MENTALIDAD DE ENTREGA</p>
                 </div>
               </div>
@@ -549,12 +556,12 @@ export default function Home() {
       <section id="work" ref={horizontalRef} className="relative bg-[#0C0C11] border-t border-white/[0.06] overflow-hidden">
         <div className="max-w-[1440px] mx-auto px-6 md:px-10 pt-10 md:pt-16 flex items-end justify-between gap-6">
           <div>
-            <h2 className="font-[--font-syne] font-black text-[36px] md:text-[56px] leading-[0.9] tracking-[-0.03em] text-white">
+            <h2 className="font-(--font-syne) font-black text-[36px] md:text-[56px] leading-[0.9] tracking-[-0.03em] text-white">
               Marcas que <span className="text-white/50">confiaron</span> <br /> el relato visual.
             </h2>
             <p className="mt-3 font-mono text-[11px] tracking-[0.16em] text-white/40 uppercase">Experiencia 2007—2025 • 5 etapas</p>
           </div>
-          <p className="hidden md:block max-w-[360px] font-[--font-space] text-[14px] leading-6 text-white/55 text-right">
+          <p className="hidden md:block max-w-[360px] font-(--font-space) text-[14px] leading-6 text-white/55 text-right">
             Desliza horizontal (desktop) o vertical (mobile) para recorrer 17 años de producción continua. Cada etapa, un músculo distinto.
           </p>
         </div>
@@ -576,20 +583,16 @@ export default function Home() {
                   <span className="font-mono text-[10px] tracking-[0.18em] text-white/40">0{i + 1} / 05</span>
                 </div>
 
-                <div className="mt-6 w-[120px] h-[64px] rounded-xl bg-white grid place-items-center p-3 border border-black/5 overflow-hidden">
-                  <img src={withBase(job.logo)} alt={job.company} className="max-w-full max-h-full object-contain" />
+                <div className="mt-6 w-[120px] h-[64px] rounded-xl bg-white p-3 border border-black/5 overflow-hidden">
+                  <img src={withBase(job.logo)} alt={job.company} className="w-full h-full object-contain" />
                 </div>
 
-                <h3 className="mt-6 font-[--font-syne] font-extrabold text-[28px] md:text-[30px] leading-[0.9] tracking-[-0.03em] text-white">
+                <h3 className="mt-6 font-(--font-syne) font-extrabold text-[28px] md:text-[30px] leading-[0.9] tracking-[-0.03em] text-white">
                   {job.company}
                 </h3>
                 <p className="font-mono text-[11px] tracking-[0.18em] text-[#F80080] mt-1">{job.subtitle}</p>
-                <p className="font-[--font-syne] font-semibold text-[13px] tracking-[0.12em] text-white/80 mt-3">{job.role}</p>
-                <p className="mt-4 font-[--font-space] text-[14px] leading-6 text-white/60">{job.desc}</p>
-
-                <div className="mt-auto pt-6 flex items-center gap-2 font-mono text-[11px] tracking-[0.16em] text-white/70">
-                  <span>VER DETALLE</span> <span className="w-6 h-px bg-white/20 group-hover:w-10 transition-all" /> <span className="w-7 h-7 rounded-full border border-white/15 grid place-items-center group-hover:bg-white group-hover:text-black transition"><svg className="w-3 h-3" fill="none" stroke="currentColor" strokeWidth="1.6" viewBox="0 0 24 24"><path d="M7 12h10M13 7l5 5-5 5"/></svg></span>
-                </div>
+                <p className="font-(--font-syne) font-semibold text-[13px] tracking-[0.12em] text-white/80 mt-3">{job.role}</p>
+                <p className="mt-4 font-(--font-space) text-[14px] leading-6 text-white/60">{job.desc}</p>
               </div>
             </article>
           ))}
@@ -597,7 +600,7 @@ export default function Home() {
           <div className="shrink-0 w-[86vw] md:w-[420px] rounded-[16px] bg-[#F80080] p-8 flex flex-col justify-between text-white shadow-[0_16px_48px_rgba(248,0,128,0.28)]">
             <div>
               <p className="font-mono text-[11px] tracking-[0.22em] text-white/80">SIGUIENTE CAPÍTULO</p>
-              <h3 className="mt-3 font-[--font-syne] font-black text-[32px] leading-[0.9] tracking-[-0.03em]">¿Tu marca aquí?</h3>
+              <h3 className="mt-3 font-(--font-syne) font-black text-[32px] leading-[0.9] tracking-[-0.03em]">¿Tu marca aquí?</h3>
               <p className="mt-4 text-[14px] leading-6 text-white/85">Si buscas un perfil que resuelva branding + motion + video sin terceras manos — hablemos.</p>
             </div>
             <a href="#contact" className="mt-8 inline-flex items-center justify-center h-12 rounded-full bg-white text-black font-mono text-[12px] tracking-[0.16em] font-bold gap-2">
@@ -614,12 +617,12 @@ export default function Home() {
         <div className="max-w-[1440px] mx-auto px-6 md:px-10">
           <div className="flex flex-wrap items-start justify-between gap-6">
             <div>
-              <h2 className="font-[--font-syne] font-black text-[36px] md:text-[52px] leading-[0.9] tracking-[-0.03em] text-white">
+              <h2 className="font-(--font-syne) font-black text-[36px] md:text-[52px] leading-[0.9] tracking-[-0.03em] text-white">
                 Herramientas con <span className="text-white/40">oficio.</span>
               </h2>
               <p className="mt-2 font-mono text-[11px] tracking-[0.16em] text-white/40 uppercase">Arsenal probado en producción real</p>
             </div>
-            <p className="max-w-[420px] font-[--font-space] text-[14px] leading-6 text-white/55">
+            <p className="max-w-[420px] font-(--font-space) text-[14px] leading-6 text-white/55">
               No colecciono logos de software. Domino un stack corto, letal y probado en producción real. Cada herramienta tiene un porqué.
             </p>
           </div>
@@ -640,7 +643,7 @@ export default function Home() {
                     <span className="w-10 h-10 rounded-xl bg-white text-black grid place-items-center shadow-[0_4px_12px_rgba(0,0,0,0.2)]"><SkillIcon kind={s.icon} /></span>
                     <span className="px-2.5 py-1 rounded-full bg-[#F80080]/10 border border-[#F80080]/15 text-[#F80080] font-mono text-[10px] tracking-[0.14em]">{s.level}</span>
                   </div>
-                  <h3 className="mt-5 font-[--font-syne] font-bold text-[16px] leading-tight tracking-[-0.02em] text-white">{s.name}</h3>
+                  <h3 className="mt-5 font-(--font-syne) font-bold text-[16px] leading-tight tracking-[-0.02em] text-white">{s.name}</h3>
                   <p className="font-mono text-[11px] tracking-[0.14em] text-white/50 mt-1">{s.cat}</p>
                   <div className="mt-auto pt-5 flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-white/40">
                     <span className="w-6 h-px bg-white/15 group-hover:w-10 transition-all" /> DOMINADO
@@ -655,16 +658,16 @@ export default function Home() {
             <div className="rounded-[16px] bg-gradient-to-br from-[#220A40] via-[#6B0A3C] to-[#0C0C11] border border-white/10 p-6 md:p-8 flex flex-col md:flex-row gap-6 items-start md:items-center shadow-[0_12px_40px_rgba(0,0,0,0.45)]">
               <div className="shrink-0">
                 <p className="font-mono text-[11px] tracking-[0.18em] text-white/60">FORMACIÓN</p>
-                <p className="font-[--font-syne] font-black text-[22px] leading-none tracking-[-0.03em] text-white mt-2">UNITEC Guadalajara</p>
+                <p className="font-(--font-syne) font-black text-[22px] leading-none tracking-[-0.03em] text-white mt-2">UNITEC Guadalajara</p>
                 <p className="font-mono text-[12px] text-white/70 mt-1">Maestría & Licenciatura • 2017—2023</p>
               </div>
               <div className="h-px md:h-16 w-full md:w-px bg-white/15" />
-              <p className="font-[--font-space] text-[13px] leading-6 text-white/70">Base académica sólida + 10 años de calle. Teoría que se vuelve entrega. Sin humo.</p>
+              <p className="font-(--font-space) text-[13px] leading-6 text-white/70">Base académica sólida + 10 años de calle. Teoría que se vuelve entrega. Sin humo.</p>
             </div>
             <div className="rounded-[16px] bg-white text-black p-6 flex items-center justify-between gap-4 shadow-[0_12px_32px_rgba(0,0,0,0.18)]">
               <div>
                 <p className="font-mono text-[11px] tracking-[0.18em] text-black/50">STACK COMPLETO</p>
-                <p className="font-[--font-syne] font-bold text-[18px] leading-tight tracking-[-0.02em]">Ps • Ai • Ae • Pr • Camtasia</p>
+                <p className="font-(--font-syne) font-bold text-[18px] leading-tight tracking-[-0.02em]">Ps • Ai • Ae • Pr • Camtasia</p>
                 <p className="font-mono text-[11px] text-black/60 mt-1">+ Branding, Community, Foto</p>
               </div>
               <span className="w-12 h-12 rounded-full bg-[#F80080] text-white grid place-items-center text-xl shrink-0 shadow-[0_4px_12px_rgba(248,0,128,0.35)]">↗</span>
@@ -677,7 +680,7 @@ export default function Home() {
       <section className="relative bg-[#0C0C11] border-y border-white/[0.06] py-10 overflow-hidden">
         <div className="max-w-[1440px] mx-auto px-6 md:px-10 flex flex-wrap items-center justify-between gap-4 mb-8">
           <div>
-            <h2 className="font-[--font-syne] font-bold text-[18px] tracking-[-0.02em] text-white">Marcas que ya confiaron en el sistema Chosky.</h2>
+            <h2 className="font-(--font-syne) font-bold text-[18px] tracking-[-0.02em] text-white">Marcas que ya confiaron en el sistema Chosky.</h2>
             <p className="font-mono text-[11px] tracking-[0.16em] text-white/40 mt-1 uppercase">Colaboraciones 2007—2025 • Tratamiento monocromo respetando marca original</p>
           </div>
         </div>
@@ -740,11 +743,11 @@ export default function Home() {
         <div className="relative max-w-[1440px] mx-auto px-6 md:px-10">
           <div className="grid lg:grid-cols-[1.05fr_0.95fr] gap-10 md:gap-12 items-start">
             <div>
-              <h2 className="font-[--font-syne] font-black text-[40px] md:text-[64px] leading-[0.85] tracking-[-0.03em] text-white">
+              <h2 className="font-(--font-syne) font-black text-[40px] md:text-[64px] leading-[0.85] tracking-[-0.03em] text-white">
                 Hagamos <br /> que <span className="text-[#F80080]">suceda.</span>
               </h2>
               <p className="mt-3 font-mono text-[11px] tracking-[0.16em] text-white/40 uppercase">Contacto directo • Respuesta &lt; 24h</p>
-              <p className="mt-6 font-[--font-space] text-[15px] leading-7 text-white/60 max-w-[520px]">
+              <p className="mt-6 font-(--font-space) text-[15px] leading-7 text-white/60 max-w-[520px]">
                 Para ventas y reclutadores: respuesta en &lt; 24h. Cuéntame objetivo, presupuesto y timeline. Te propongo ruta clara, entregables y tiempos reales. Sin rodeos.
               </p>
 
@@ -753,7 +756,7 @@ export default function Home() {
                   <span className="w-12 h-12 rounded-full bg-[#0C0C11] text-white grid place-items-center shrink-0 shadow-[0_2px_8px_rgba(0,0,0,0.2)]"><svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.6" viewBox="0 0 24 24"><path d="M4 6.5l8 5.5 8-5.5"/><rect x="3" y="5" width="18" height="14" rx="2"/></svg></span>
                   <div className="min-w-0">
                     <p className="font-mono text-[10px] tracking-[0.18em] text-black/50">EMAIL DIRECTO</p>
-                    <p className="font-[--font-syne] font-bold text-[15px] tracking-[-0.02em] truncate">choskyjimenez@outlook.com</p>
+                    <p className="font-(--font-syne) font-bold text-[15px] tracking-[-0.02em] truncate">choskyjimenez@outlook.com</p>
                   </div>
                   <span className="ml-auto w-8 h-8 rounded-full border border-black/15 grid place-items-center group-hover:bg-black group-hover:text-white transition"><svg className="w-3 h-3" fill="none" stroke="currentColor" strokeWidth="1.6" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H8m9 0v9"/></svg></span>
                 </a>
@@ -790,7 +793,7 @@ export default function Home() {
               <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#F80080] via-[#880B4C] to-[#00A0F8]" />
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <h3 className="font-[--font-syne] font-black text-[20px] tracking-[-0.02em] text-black">Cuéntame tu proyecto</h3>
+                  <h3 className="font-(--font-syne) font-black text-[20px] tracking-[-0.02em] text-black">Cuéntame tu proyecto</h3>
                   <p className="font-mono text-[11px] tracking-[0.14em] text-black/50 mt-1">Formulario directo a choskyjimenez@outlook.com</p>
                 </div>
                 <span className="hidden md:inline-flex px-3 py-1 rounded-full bg-black text-white font-mono text-[10px] tracking-[0.16em]">Q4 2026</span>
@@ -873,10 +876,10 @@ export default function Home() {
             <div className="max-w-[520px]">
               <div className="flex items-center gap-3">
                 <img src={withBase("/simbolo.png")} alt="" className="w-10 h-10 object-contain" />
-                <span className="font-[--font-syne] font-black text-[20px] tracking-[-0.03em] text-white">CHOSKY<span className="text-[#F80080]">21</span></span>
+                <span className="font-(--font-syne) font-black text-[20px] tracking-[-0.03em] text-white">CHOSKY<span className="text-[#F80080]">21</span></span>
                 <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/10 font-mono text-[10px] tracking-[0.16em] text-white/60">© 2026</span>
               </div>
-              <p className="mt-4 font-[--font-space] text-[14px] leading-6 text-white/55">
+              <p className="mt-4 font-(--font-space) text-[14px] leading-6 text-white/55">
                 Oscar Jiménez Bautista — Diseñador Multimedia. Guadalajara, Jalisco. Branding, motion, video y marketing digital con 10+ años de producción real.
               </p>
               <div className="mt-6 flex flex-wrap gap-2 font-mono text-[11px] tracking-[0.14em] text-white/50">
@@ -906,7 +909,7 @@ export default function Home() {
           </div>
 
           <div data-footer-big className="mt-12 md:mt-20 select-none pointer-events-none">
-            <p className="font-[--font-syne] font-black leading-none tracking-[-0.03em] text-[18vw] md:text-[16vw] text-transparent [-webkit-text-stroke:1.2px_rgba(251,247,252,0.10)] text-center">
+            <p className="font-(--font-syne) font-black leading-none tracking-[-0.03em] text-[18vw] md:text-[16vw] text-transparent [-webkit-text-stroke:1.2px_rgba(251,247,252,0.10)] text-center">
               CHOSKY<span className="text-[#F80080] [-webkit-text-stroke:0]">21</span>
             </p>
           </div>
